@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="__TOKEN__"><link rel="icon" href="data:,"><title>FSL Studio 5 · Filipino Sign Language</title><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/translate.css">
+<header><div class="brand"><svg viewBox="0 0 44 44" width="39"><rect fill="#146851" width="44" height="44" rx="13"/><path d="M10 21v5m6-13v18m6-22v26m6-20v15m6-11v7" stroke="#f2ffd6" stroke-width="3.4" stroke-linecap="round"/></svg>FSL Studio <small class="ver">5</small></div><nav><button data-tab="Translate" class="chosen">Translate</button><button data-tab="Practice">Practice</button><button data-tab="Signs">Sign library</button><button data-tab="Model">My model</button></nav><span class="offline"><i></i> Local only</span></header>
+<main><div id="notice" role="alert" hidden></div>
+<section id="Translate">
+<div class="stage">
+<div id="lens"><video playsinline muted id="tv"></video><canvas id="overlay" width="640" height="360"></canvas></div>
+<div id="idle">
+<svg viewBox="0 0 84 66" width="74" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 16V3h15m49 0h15v13m0 34v13H66M17 63H2V50"/><rect x="17" y="18" width="36" height="30" rx="6"/><path d="M53 29l14-9v26l-14-9z"/></svg>
+<h2>Ready to sign?</h2><p>Your video stays on this device.</p>
+<button id="power" class="primary light">Turn on camera</button>
+</div>
+<div id="livebar" hidden><span id="signal"></span><button id="cut">Camera off</button></div>
+<div id="camtools" hidden><select id="device" aria-label="Translation camera"></select><select id="lightT" title="Lighting" aria-label="Lighting mode"><option value="auto">Auto</option><option value="normal">Normal</option><option value="low">Low light</option></select><button id="magnify" aria-label="Change zoom">1×</button><button id="lines" aria-pressed="true">Points on</button></div>
+<div id="holdbar"></div></div>
+<aside id="directions">
+<div class="row"><h3>Gesture guide</h3><button id="expand" aria-label="Toggle full screen" title="Full screen"><svg width="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+<div class="cue"><svg viewBox="0 0 64 54"><defs><path id="palm" d="M11 47v-5Q5 36 5 32V17q2-4 4 0v9-15q2-4 4 0v14-18q2-4 4 0v18-15q2-4 4 0v20l4-6q5-3 4 2l-6 12-3 4v5Z"/></defs><use href="#palm"/><use href="#palm" transform="translate(64 0) scale(-1 1)"/></svg><div><b>Start</b><span>Raise both palms</span></div></div>
+<div class="cue end"><svg viewBox="0 0 64 54"><path d="M14 49 43 8q5-6 10-2t1 9L30 49M50 49 38 32M29 20 20 7q-4-6-10-1t0 10l10 15M27 40l7 9"/></svg><div><b>Stop &amp; speak</b><span>Cross your wrists</span></div></div>
+<p>Hold each control briefly. Lower your hands for 1 second between signs.</p>
+</aside>
+<div class="readout"><div aria-live="polite"><div class="kicker" id="phase">Camera off</div><h2 id="latest">Translation</h2></div><div class="buttons"><button id="wipe" disabled>Clear</button><button id="action" class="primary" disabled>Start</button></div></div>
+</section>
+<section id="Practice" hidden>
+<div class="heading"><div><h1>Practice a sign</h1><p>Check your hand tracking. Try Low light if the dots disappear.</p></div><label class="toggle"><input type="checkbox" id="speak" checked> Speak matches</label></div>
+<div class="trialbar card"><label class="toggle"><input id="testing" type="checkbox"> Test mode</label><span id="target"></span><button id="nextTrial">Next untested</button><button id="export">Export CSV</button></div>
+<div id="testnote" hidden>Sign the selected word. Each recording logs your result locally and stays out of training.</div>
+<div class="grid"><div>
+<div class="card capture">
+<div class="toolbar"><b id="cameraLabel">Your camera</b><select aria-label="Camera" id="source"><option>Default camera</option></select></div>
+<div class="screen" id="screen"><video id="webcam" playsinline muted autoplay></video><canvas id="marks" width="640" height="360"></canvas>
+<div id="welcome"><svg width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#c9e6ca" stroke-width="2.5" stroke-linejoin="round"><rect x="5" y="15" width="34" height="30" rx="7"/><path d="M39 25 54 17V43L39 35Z"/><circle cx="22" cy="30" r="6"/></svg>
+<h2>Ready when you are</h2><p>See live hand tracking before recording.</p><button class="primary light" id="enable">Start camera</button></div>
+<div id="prompt" hidden></div><div id="progress"></div></div>
+<div id="tracking" hidden><span id="handCount">Starting…</span><span id="hint">Raise your hand</span><span id="rate"></span></div>
+<div id="tools" hidden><label>Lighting <select id="lightP"><option value="auto">Auto</option><option value="normal">Normal</option><option value="low">Low light</option></select></label><label>Zoom <input type="range" id="zoom" min="1" max="2" step=".1" value="1"><output id="zoomLabel">1.0×</output></label><label><input id="dots" type="checkbox" checked> Show points</label></div>
+<div class="actions"><button id="record" class="primary" disabled>● &nbsp; Record one sign</button><button id="off" disabled>Stop camera</button><span id="frames">3 seconds</span></div>
+</div>
+<div class="card feedback" aria-live="polite"><div class="kicker" id="resultTag">Recognition</div><div class="row"><h2 id="guess">Waiting for a sign</h2><button id="again" hidden>▶ Listen</button></div><p id="detail">Start the camera or test the model with a recorded example.</p><div id="alternatives"></div>
+<div id="teach" hidden><label>What did you sign?<select id="truth"></select></label><label>Recording condition<select id="condition"><option value="front">Front view</option><option value="side">Side view</option><option value="above">From above</option><option value="tilted">Tilted hand</option><option value="close">Fingers together</option><option value="dim">Dim light</option></select></label><label class="aug"><input id="augment" type="checkbox" checked> Add dim, bright, distant and cropped views</label><button class="primary" id="save">Save for training</button></div>
+<p id="savedmsg"></p></div></div>
+<aside class="card coach"><div class="row"><b>Reference sign</b><button class="text" id="browse">Browse all →</button></div>
+<select id="word" aria-label="Practice sign"></select>
+<video id="guide" muted playsinline loop autoplay controls></video>
+<div class="row"><div><h2 id="fil"></h2><p id="english"></p></div><button id="listen">▶ Listen</button></div>
+<div class="row step"><button id="prev" aria-label="Previous sign">←</button><button id="slow">0.5× speed</button><button id="next" aria-label="Next sign">→</button></div>
+<hr><h3>No camera needed</h3><p>Run a separate test recording through the classifier. The selected word is never given to the model.</p><button class="wide" id="demo">Test a sample</button></aside></div>
+<p class="foot">Webcam frames stay on this computer. Frames stay in memory until you save, start another recording or turn off the camera. Training saves hand coordinates. Test mode saves a result row without video or hand coordinates. Press Space to record once the camera is on.</p></section>
+<section id="Signs" hidden><div class="heading"><div><h1>Sign library</h1><p id="count"></p></div><input type="search" id="search" placeholder="Search Filipino or English" aria-label="Search signs"></div><div class="row coverage"><span id="tested"></span><label class="toggle"><input type="checkbox" id="remaining"> Untested only</label></div><div id="filters"></div><div id="library"></div></section>
+<section id="Model" hidden><div class="heading"><div><h1>My model</h1><p>Improve recognition with labeled examples from your webcam.</p></div></div>
+<div class="card pad lab">
+<div class="row"><div class="kicker">Training dashboard</div><b id="labtime"></b></div>
+<h2 id="labstatus">Loading results…</h2><progress id="labbar" max="100" value="0"></progress>
+<p id="labdetail"></p><div id="labgrid"></div><p id="labnote"></p>
+</div><div class="grid"><div class="card pad"><div class="kicker">Your examples</div><h2 id="totals"></h2>
+<p>Save several correct and missed attempts for each word, across different sessions. Check the intended word before saving. Retraining updates a personal classifier that checks unclear GRU results. Retraining varies distance, position and motion. In Practice, you can also vary the lighting and crop before the video is discarded.</p>
+<div class="buttons"><button id="train" class="primary">Retrain locally</button><button id="undo">Undo last save</button><button id="restore">Use base model</button></div><p id="update" role="status"></p><p id="conditions"></p><div id="counts"></div></div>
+<div class="card pad"><div class="kicker">Sequence model · FSL-105</div><h2 id="stats"></h2><p id="report"></p><div id="compare"></div><p>These clips share the source recording conditions. They do not measure performance on new signers, home lighting or the Raspberry Pi.</p><hr><h3>Research use</h3><p>Only the listed isolated signs are supported. The model uses hand landmarks. Unlisted signs may be mistaken for supported signs. Confident mistakes are possible. Confirm the word before relying on it.</p><p>Source videos by Isaiah Jassen Tupal, <a href="https://data.mendeley.com/datasets/48y2y99mb9/2" target="_blank" rel="noopener">FSL-105 v2</a>, CC BY 4.0. Selected clips converted to 24 fps, muted and transcoded. Filipino word choices are project glosses.</p></div></div></section>
+</main><script src="/ui.js"></script><script src="/translate.js"></script></html>

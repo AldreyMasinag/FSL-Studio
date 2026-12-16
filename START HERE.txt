@@ -1,0 +1,161 @@
+FSL Studio 5   |   Windows edition for 105 isolated FSL signs
+
+Double-click Start FSL Studio.cmd. Use a single browser tab and keep the
+console open. If the server stops, launch the app again.
+
+HOW TO TEST THE 105 SIGNS
+1. Open Sign library. Search in Filipino or English, or choose a category.
+   Choose a sign and watch the example. Listen plays the Filipino prompt.
+2. In Practice, switch Test mode on. Check that the displayed prompt is
+   the word you intend to sign. Start the camera and record one sign.
+3. Each completed webcam attempt logs the intended word, recognized word,
+   result, timestamp, lighting setting, frame counts and number of personal
+   training examples. The classifier does not receive the intended word.
+   No video or hand positions are saved in Test mode. A missed hand is
+   counted as a failed attempt. Test a sample uses a stored evaluation
+   track and never adds a row to your webcam tests.
+4. Next untested moves to the next word without a test result. Use the
+   Untested only filter in the library to see what remains. You can test
+   any word repeatedly. Export CSV downloads all completed webcam trials.
+   The cumulative local record lives in personal/tests.csv. Keep this file
+   private. For a fresh series, close the program and archive the file.
+5. To train, turn Test mode off. Make a fresh recording, choose its correct
+   label, save and use My model > Retrain locally. Keep a separate session
+   for testing. Testing on the same movements used for fitting overstates
+   generalization. Freeze the model during a formal evaluation.
+
+YOUR LOCAL COPY
+The v5 folder contains copies of your 66 saved examples from v4.1 with the
+same numeric sign IDs. The trained fallback was rebuilt for the expanded
+vocabulary. Version 4.1 remains separate. The distribution ZIP omits the
+personal folder, trial log, personalized classifier and training checkpoints.
+New examples added in one version do not sync to the others.
+
+LIGHTING
+In Translate, use the menu at the lower left of the camera. In Practice,
+use Lighting below the preview. The setting is shared until you reload.
+Auto estimates brightness near the signer and the recent hand area. When
+it is dim, the detector uses mild noise filtering, bounded brightness gain
+and local contrast enhancement (CLAHE). Low light forces this processing.
+Normal uses the v3 image pipeline. The preview shows the original video.
+The boost indicator refers to the detector input. Lit and Dim are relative
+brightness estimates, not measurements in lux. The fps counter reports
+processed updates. The camera may capture more frames than are processed.
+
+The browser requests 30 fps, continuous exposure and white balance when
+supported. With stable bright light and adjustable exposure it can request
+a shorter exposure and return to automatic exposure as light falls. Unsupported
+options are skipped. These settings depend on the camera driver.
+
+For a home test, sign Salamat and Tama five times each in the same spot in
+Normal and Auto. Record both-hand dropouts, incorrect words, declines and fps.
+Repeat with a household lamp facing the signer from slightly above the
+camera. If the moving fingers still smear, use more light. For the physical
+prototype, consider a diffused, separately switched lamp above the camera.
+Measure runtime with the lamp on before choosing the final power setup.
+No hardware changes are required to run this build.
+
+TRANSLATE
+Choose Turn on camera and allow access. The preview is mirrored. Use the
+camera selector when multiple cameras are available. Tap 1x to zoom.
+Use the square icon to enter full screen on the 7-inch display.
+
+Raise two open palms for about 0.7 seconds or tap Start. Lower both hands,
+then perform a single supported sign. Lower your hands out of view for one
+second between words. Wait for the result before the next sign. Finish
+each sign within three seconds. The latest word and word count appear below
+the preview. Unclear signs and consecutive repeats are skipped.
+
+To play the words in order, hold your crossed wrists near each other with
+fingers pointing diagonally upward and outward, or tap Stop & speak. The
+detector estimates the X from hand positions and cannot see the forearms.
+Use the buttons when the gestures are missed. Play audio retries blocked
+sound. Clear discards the current words. Turning off the camera, changing
+inputs or leaving Translate ends the session. No sentence history is saved.
+Playback uses local Filipino audio clips in sign order without grammar changes.
+
+PRACTICE AND TRACKING
+1. Start camera. Pick the intended webcam. Show an open palm in the center.
+   You should see hand counts, green lines and yellow fingertips before
+   pressing Record. The mirrored preview includes controls for zoom and dots.
+2. Try 1.3x zoom if fingers look small. Keep both hands inside the picture.
+   Face soft light and avoid bright windows behind you. A dim-room correction
+   helps contrast, but it cannot undo motion blur or see hidden fingers.
+3. Watch the reference video. Click Record one sign or press Space. Wait for
+   Sign now. Perform one sign during the three seconds, then relax your hands.
+   The live preview runs continuously. Only this timed interval is classified.
+4. If you see no dots with an open palm, check the camera selector and fps
+   display, improve front lighting and try the other camera. If dots appear
+   but the word is wrong, select the intended word before saving. Do not label
+   a tracking failure as a valid example. Unsupported signs can still trigger
+   speech. This tool is a pilot for isolated signs.
+
+PERSONAL TRAINING
+Save several examples per difficult word in different sessions. My model >
+Retrain locally refits the personal kernel model, leaving the GRU fixed.
+If the GRU declines a usable track, a saved class can be accepted by the
+personal model with a score of at least .55 and a lead of .20 or more. Each usable saved
+track contributes the original and up to six coordinate variations. Never reuse training
+examples as independent test trials. Use base model leaves saved files intact.
+Undo last save changes the most recent active .npy file to .removed.
+Choose the correct word and recording condition before saving. For a small
+pilot, collect each difficult sign from the front, then repeat it from a
+side view, from above and with a tilted hand. Include fingers together only
+when that preserves the sign. Use dim light for a separate trial. The tags
+describe the session for review. They are not input labels to the classifier.
+Older examples appear as Untagged. Reserve separate trials for evaluation.
+
+PRIVACY AND DATA
+Only your browser and the local Python process exchange webcam frames.
+Practice keeps frames in memory until the attempt is saved, replaced or
+the camera is turned off. The optional augmentation step extracts new
+landmarks from darker, brighter, distant and cropped versions. The saved
+personal .npy files and derived .npz files contain coordinates. Test mode
+keeps only the CSV results. No video or microphone recordings are saved.
+
+SOURCE AND LIMITATIONS
+Isaiah Jassen Tupal, FSL-105 v2 (2023), Mendeley Data, CC BY 4.0
+https://doi.org/10.17632/48y2y99mb9.2
+https://creativecommons.org/licenses/by/4.0/
+Changes include selected muted 24 fps training clips, project translations,
+landmark extraction, clip exclusions and training augmentation. This does
+not imply endorsement. The 105 signs are the complete label set of this
+dataset. They cover only a fraction of FSL. Filipino glosses are prompts
+for evaluation. Verify regional variants and phrasing with FSL users.
+
+Eight previously rejected classes are now eligible predictions. The model
+can decline uncertain attempts, but unlisted signs can still cause speech.
+These scores are for known classes. There is no general unknown-sign test.
+Pause between signs. This system does not translate conversational grammar.
+
+MODEL CHECKS
+All 2,130 recordings were inspected for exact copies and usable tracking.
+Eight copies in four conflicting pairs were excluded, as were three Pito
+clips under review and one training track with too few detections.
+The remaining source split contains 1,695 clips for fitting and validation
+and 423 test clips. Variations remain in the fitting partition. Reference
+videos come from the source training split. Evaluation clips and signers
+share recording conditions. More user testing is needed for real homes.
+
+The GRU accepted 386 of 423 test clips correctly, accepted 10 incorrectly and
+declined 27. These figures exclude the personal fallback. See My model
+or research/per-sign.csv for results by word. The final column of the
+confusion matrix is for declines. The unused Unsupported row has no trials.
+The test sheet numbers run from 1 to 105. Software IDs run from 0 to 104.
+
+Run python -B verify.py from this folder to verify the bundled references,
+held-out predictions and translation replay without activating a camera.
+Run comparison.cmd is for researchers. It requires torch and psutil and
+can replace the public model files. Run it only in a separate working
+copy. Restart after a successful run and retrain the personal fallback.
+
+RUNTIME
+Tested on this laptop with Windows, Python 3.13, NumPy 2.5.3, MediaPipe 1.0.1,
+OpenCV 5.0.0 and Chrome. On another computer extract the whole ZIP first.
+Install compatible numpy, mediapipe and opencv-python packages, then run
+python app.py. A working Python runtime is required and is not bundled.
+Model source: https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+Filipino MP3 prompts use Google Translate TTS. Review pronunciation and
+sign variants with qualified FSL users and replace speech with team recordings
+before public distribution. This version does not train the hand detector,
+interpret continuous conversation or verify Raspberry Pi performance.

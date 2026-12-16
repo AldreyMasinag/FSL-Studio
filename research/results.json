@@ -1,0 +1,53 @@
+{
+ "results": {
+  "GRU": {
+   "epoch": 30,
+   "threshold": 0.65,
+   "margin": 0.12,
+   "valid": {
+    "correct": 294,
+    "wrong": 3,
+    "declined": 18,
+    "false": 0,
+    "unsupported": 0
+   },
+   "validGap": {
+    "correct": 264,
+    "wrong": 4,
+    "declined": 47,
+    "false": 0,
+    "unsupported": 0
+   },
+   "test": {
+    "correct": 386,
+    "wrong": 10,
+    "declined": 27,
+    "false": 0,
+    "unsupported": 0
+   },
+   "testGap": {
+    "correct": 336,
+    "wrong": 13,
+    "declined": 74,
+    "false": 0,
+    "unsupported": 0
+   },
+   "cpu_ms": 1.302,
+   "median_ms": 1.914,
+   "p95_ms": 2.386,
+   "weights_kb": 589
+  }
+ },
+ "winner": "GRU",
+ "counts": {
+  "train": 1380,
+  "aug": 4334,
+  "gap": 1380,
+  "valid": 315,
+  "validGap": 315,
+  "test": 423,
+  "testGap": 423
+ },
+ "tag": "02f646c77ba6c72a",
+ "seconds": 152
+}

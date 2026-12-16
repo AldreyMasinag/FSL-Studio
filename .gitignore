@@ -1,0 +1,23 @@
+# Private signer data, saved trials and local model updates
+personal/
+private-backups/
+checkpoints/
+*.npy
+*.removed*
+trained.npz
+next.npz
+tests.csv
+FSL-Studio-tests*.csv
+*.pt
+*.pth
+*.zip
+.env*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.vscode/
+.idea/
+Thumbs.db
